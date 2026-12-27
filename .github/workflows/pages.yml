@@ -1,0 +1,39 @@
+name: Auf GitHub Pages veroeffentlichen
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Site-Paket laden und pruefen
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 5 --retry-delay 5 -o site.tar.gz "https://weltenwerk-vr-relay-61gh9a-preview.freebuff.site/weltenwerk-vr-dist.tar.gz"
+          echo "bc59c07588fa7916eca3b8911dc83b8bbda36dc5806714b10ddc05afcfa7326c  site.tar.gz" | sha256sum -c -
+          mkdir -p _site
+          tar -xzf site.tar.gz -C _site
+      - name: Pages konfigurieren
+        uses: actions/configure-pages@v5
+      - name: Artefakt hochladen
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Veroeffentlichen
+        id: deployment
+        uses: actions/deploy-pages@v4
