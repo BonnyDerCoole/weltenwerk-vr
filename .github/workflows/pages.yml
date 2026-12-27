@@ -25,7 +25,7 @@ jobs:
         run: |
           set -euo pipefail
           curl -fsSL --retry 5 --retry-delay 5 -o site.tar.gz "https://weltenwerk-vr-relay-61gh9a-preview.freebuff.site/weltenwerk-vr-dist.tar.gz"
-          echo "d7b41dc1dcf171747a6d4b74a1a3f53623926df8f75c63f526d3549fea9a6a47  site.tar.gz" | sha256sum -c -
+          echo "928285fc81f2d674485202d04a620da7f1c9c893b9f447e00ad5415bae3c3021  site.tar.gz" | sha256sum -c -
           mkdir -p _site
           tar -xzf site.tar.gz -C _site
       - name: Pages konfigurieren
